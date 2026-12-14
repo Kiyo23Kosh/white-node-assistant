@@ -1,0 +1,49 @@
+erDiagram
+    KATEGORI ||--o{ BUKU : "mengelompokkan"
+    BUKU ||--o{ ITEM_BUKU : "memiliki eksemplar"
+    ITEM_BUKU ||--o{ PEMINJAMAN : "dipinjam dalam"
+    ANGGOTA ||--o{ PEMINJAMAN : "melakukan"
+    PETUGAS ||--o{ PEMINJAMAN : "melayani"
+
+    KATEGORI {
+        number id_kategori PK
+        varchar2 nama_kategori UK
+    }
+    BUKU {
+        number id_buku PK
+        number id_kategori FK
+        varchar2 judul
+        varchar2 penulis
+        varchar2 penerbit
+        number tahun_terbit
+        varchar2 isbn UK
+    }
+    ITEM_BUKU {
+        number id_item_buku PK
+        number id_buku FK
+        varchar2 kode_eksemplar UK
+        varchar2 kondisi_fisik
+        varchar2 status_ketersediaan
+    }
+    ANGGOTA {
+        number id_anggota PK
+        varchar2 kode_anggota UK
+        varchar2 nama_lengkap
+        varchar2 email UK
+        varchar2 status_anggota
+    }
+    PETUGAS {
+        number id_petugas PK
+        varchar2 nama_petugas
+        varchar2 jabatan
+    }
+    PEMINJAMAN {
+        number id_peminjaman PK
+        number id_item_buku FK
+        number id_anggota FK
+        number id_petugas FK
+        date tanggal_pinjam
+        date tanggal_jatuh_tempo
+        date tanggal_kembali
+        varchar2 status_transaksi
+    }
